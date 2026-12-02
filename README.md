@@ -30,3 +30,13 @@ La geometría asigna el tiempo al eje longitudinal y el RMS al radio de cada ani
 Sitio del proyecto: https://forma-sonora.web.app/
 
 Repositorio del código fuente: https://github.com/anthonyoliver123/forma-sonora
+
+## Entregables disponibles
+
+| Documento | Archivos |
+|---|---|
+| Código fuente de la aplicación | [Copia comprimida](docs/01_Codigo_Fuente.zip) |
+| Manual de usuario | [PDF](docs/03_Manual_de_usuario.pdf) · [Word](docs/03_Manual_de_usuario.docx) |
+| Manual técnico | [PDF](docs/04_Manual_tecnico.pdf) · [Word](docs/04_Manual_tecnico.docx) |
+| Formato para la actividad RSU en el colegio | [Ficha, asistencia y constancia en blanco](docs/07_Formato_RSU.pdf) |
+| Declaración de uso de inteligencia artificial | [PDF para completar](docs/09_Declaracion_de_IA.pdf) · [Word](docs/09_Declaracion_de_IA.docx) |
