@@ -1,0 +1,18 @@
+{
+  "projects": {},
+  "targets": {
+    "demo-eco-3d": {
+      "hosting": {
+        "nuevo": ["demo-eco-3d"]
+      }
+    },
+    "eco-3d-a8a5a": {
+      "hosting": {
+        "nuevo": [
+          "forma-sonora"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

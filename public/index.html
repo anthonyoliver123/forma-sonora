@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta id="theme-color" name="theme-color" content="#080d22">
+  <meta name="description" content="Convierte tu voz en una escultura 3D. Explora, edita y aprende sobre el sonido con retos interactivos.">
+  <title>Forma Sonora · Laboratorio interactivo 3D</title>
+  <link rel="stylesheet" href="style.css?v=15"><link rel="stylesheet" href="design.css?v=18">
+  <script defer src="studio-core.js?v=15"></script><script defer src="course-core.js?v=15"></script><script defer src="app.js?v=15"></script><script defer src="studio.js?v=15"></script><script defer src="course.js?v=15"></script><script defer src="learn.js?v=15"></script><script defer src="pages.js?v=16"></script>
+</head>
+<body>
+<a class="skip-link" data-route="laboratorio" href="#laboratorio">Ir al laboratorio</a>
+<header class="top"><div class="wrap top-inner">
+  <a class="brand" data-route="laboratorio" href="#laboratorio" aria-label="Forma Sonora inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">FORMA<span>SONORA</span></span></a>
+  <nav aria-label="Principal"><a class="nav-active" data-route="laboratorio" href="#laboratorio"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v6l-4 9a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-4-9V3M5 3h14M6 15h12"/></svg><span>Laboratorio</span></a><a class="learn-nav" data-route="aprende-grafico" href="#aprende-grafico"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8 14a7 7 0 1 1 8 0c-1 1-1 2-1 2H9s0-1-1-2Z"/></svg><span>Aprende</span></a><a data-route="curso-3d" href="#curso-3d"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5M12 12 3 7m9 5v10"/></svg><span>Gráficos 3D</span></a><a data-route="retos" href="#retos"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></svg><span>Retos</span></a><button id="guide-open" class="quiet">Cómo funciona</button></nav>
+  <button id="theme-toggle" class="theme-toggle" title="Cambiar tema"><span id="theme-icon" aria-hidden="true">☀</span><span id="theme-label">Modo claro</span></button>
+</div></header>
+<main class="wrap" id="app-main">
+  <div class="page-heading" id="page-heading" hidden><div><p class="eyebrow">TU ESPACIO DE EXPLORACIÓN</p><h1 id="page-title" tabindex="-1">Aprende</h1><p id="page-description"></p></div><p class="page-audio">Audio actual <strong id="page-audio-name">Tres palmadas</strong></p></div>
+  <p class="notice" id="status" role="status" hidden></p>
+  <p id="page-busy" class="notice" role="status" hidden>Hay una operación de audio en curso. <a data-route="laboratorio" href="#laboratorio">Volver al micrófono</a></p>
+  <section class="app-page" data-page="laboratorio" id="laboratorio" aria-label="Laboratorio de sonido">
+  <section class="intro lab-intro">
+    <div>
+      <h1 id="lab-title" tabindex="-1">Dale forma <span>a tu sonido</span></h1>
+      <p class="lead">Empieza con tres palmadas. La segunda ya está seleccionada. ¿Qué pasará con su forma si bajas el volumen?</p>
+      <button id="lab-start" class="lab-start" type="button">Ir al experimento <span aria-hidden="true">↓</span></button>
+    </div>
+    
+  </section>
+
+  <details class="sound-options"><summary>Grabar mi voz o elegir otro sonido</summary>
+  <section class="capture-bar" aria-label="Entrada de audio">
+    <div class="input-device"><label for="mic-input">Tu micrófono</label><select id="mic-input"><option value="">Predeterminado</option></select></div>
+    <div class="input-actions"><button id="record" class="primary"><span class="record-dot" aria-hidden="true"></span>Grabar sonido</button><button id="cancel-mic" class="secondary" hidden>Cancelar solicitud</button><button id="stop" hidden>Detener grabación</button><button id="open" class="secondary">Cargar audio</button><input id="file" type="file" accept=".wav,.wave,.mp3,.m4a,.ogg,.oga,.webm,audio/wav,audio/x-wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/ogg,audio/webm" hidden></div>
+    <span class="capture-note">Hasta 15 s · Audio en tu navegador</span>
+  </section>
+  <p class="audio-formats">WAV · MP3 · M4A · OGG · WebM <span>Hasta 15 s y 8 MB. Compatibilidad según el navegador.</span></p>
+  <div id="mic-monitor" class="mic-monitor" hidden><label for="mic-level">Señal del micrófono</label><meter id="mic-level" min="0" max="1" value="0"></meter><span id="mic-time">0,0 s</span><span id="mic-active"></span></div>
+  
+
+  <section class="sound-library" aria-label="Biblioteca de ejemplos">
+    <div class="library-heading"><span class="eyebrow">EMPIEZA A EXPLORAR</span><span>Elige un sonido de prueba</span></div>
+    <div class="sound-presets"><button id="demo" class="sound-preset"><svg viewBox="0 0 100 32" aria-hidden="true"><path d="M0 16h18l4-6 5 17 5-24 5 26 5-19 5 9 5-3h48"/></svg><span>Tres palmadas</span></button><button class="sound-preset" data-preset="crescendo"><svg viewBox="0 0 100 32" aria-hidden="true"><path d="M0 16h12l3-1 3 2 4-4 4 6 5-10 5 15 5-20 5 25 5-29 5 31 5-31 5 29 5-25 5 21 5-17 5 12 5-7 4 2h8"/></svg><span>De suave a fuerte</span></button><button class="sound-preset" data-preset="heartbeat"><svg viewBox="0 0 100 32" aria-hidden="true"><path d="M0 16h15l4-4 4 6 5-15 6 26 6-16 5 3h12l4-5 4 8 5-16 6 24 6-13 6 2h10"/></svg><span>Latidos</span></button><button class="sound-preset" data-preset="silence"><svg viewBox="0 0 100 32" aria-hidden="true"><path d="M0 16h100"/></svg><span>Silencio</span></button></div>
+    <div class="tone-controls"><label for="tone-frequency">Genera un tono</label><select id="tone-frequency"><option value="110">110 Hz</option><option value="220" selected>220 Hz</option><option value="440">440 Hz</option><option value="880">880 Hz</option></select><button id="generate-tone" class="secondary">Crear tono</button></div>
+  </section>
+
+  <div class="session-bar"><div class="session-name"><span class="file-icon" aria-hidden="true">≋</span><strong id="filename">Tres palmadas</strong><span id="metadata"></span></div><div class="session-actions"><button id="project-open" class="quiet">Abrir sesión</button><button id="project-save" class="quiet">Guardar sesión</button><input id="project-file" type="file" accept=".json,application/json" hidden></div></div>
+  </details>
+  <div class="workspace"><div class="workspace-main">
+<div id="lab-viewer-host">    <section class="panel viewer-panel" aria-labelledby="viewer-title">
+      <div class="panel-head"><div><p class="section-kicker">ESCULTURA INTERACTIVA</p><h2 id="viewer-title" tabindex="-1">El sonido en 3D</h2></div><div class="segmented" role="group" aria-label="Modo de visualización"><button id="surface" aria-pressed="true">Superficie</button><button id="wire" aria-pressed="false">Malla</button></div></div>
+      <section class="sound-practice" aria-label="Escucha y compara">
+        <p>Escucha, baja el volumen de la parte seleccionada y compara cómo suena.</p>
+        <div class="practice-actions">
+          <button id="original">▶ Escuchar original</button>
+          <button data-gain="0.5">Bajar al 50 %</button>
+          <button id="edited">▶ Escuchar editado</button>
+        </div>
+      </section>
+      <details class="viewer-options"><summary>Cambiar los colores</summary><div class="palette-bar" role="group" aria-label="Colores de la escultura">
+        <span class="palette-label">Paleta</span>
+        <div class="palette-swatches">
+          <button id="palette-ocean" class="palette-swatch" type="button" aria-label="Océano" aria-pressed="true" title="Océano"></button>
+          <button id="palette-sunset" class="palette-swatch" type="button" aria-label="Atardecer" aria-pressed="false" title="Atardecer"></button>
+          <button id="palette-forest" class="palette-swatch" type="button" aria-label="Bosque" aria-pressed="false" title="Bosque"></button>
+          <button id="palette-lavender" class="palette-swatch" type="button" aria-label="Lavanda" aria-pressed="false" title="Lavanda"></button>
+          <button id="palette-graphite" class="palette-swatch" type="button" aria-label="Grafito" aria-pressed="false" title="Grafito"></button>
+        </div>
+        <label class="palette-custom" for="palette-custom">
+          <input id="palette-custom" type="color" value="#529ef2">
+          <span>Color personalizado</span>
+        </label>
+      </div>
+      </details>
+      <div class="stage"><div class="stage-meta"><span id="scene-duration">3,00 s</span><span id="scene-rms">RMS 0,0000</span><span id="scene-scope" hidden></span></div><canvas id="viewer" tabindex="0" aria-label="Escultura 3D. Gira con las flechas, acerca con más y aleja con menos."></canvas><p id="graphics-error" class="graphics-error" hidden>No se pudo iniciar WebGL. Puedes usar la onda y el audio.</p><div class="view-controls"><button id="zoom-out" aria-label="Alejar">−</button><button id="zoom-in" aria-label="Acercar">+</button><button id="camera-reset" aria-label="Restablecer cámara" title="Restablecer cámara">↻</button></div></div>
+      <div class="viewer-toolbar"><button id="auto-rotate" class="quiet" aria-pressed="false">Giro automático</button><button id="capture-image" class="quiet">Descargar imagen</button><button id="learn-open" class="quiet">Entender el gráfico</button><button id="fullscreen" class="quiet">Ampliar visor</button></div>
+      <details class="viewer-options"><summary>Explorar cortes, anillos y tiempos</summary>
+      <div class="section-controls"><label for="section-view">Corte de la figura<select id="section-view" aria-describedby="section-note"><option value="full">Figura completa · 360°</option><option value="open">Quitar ¼ · ver el interior</option><option value="quarter">Mostrar solo ¼ · 90°</option></select></label><p id="section-note">Figura completa: 360°. El corte solo cambia la vista; el audio se conserva.</p></div>
+      <div class="ring-picker" aria-label="Explorar cualquier anillo">
+        <div class="ring-number-controls"><button id="ring-prev" type="button" aria-label="Anillo anterior">−</button><label for="ring-number">Anillo<input id="ring-number" type="number" min="1" max="120" value="55" step="1" inputmode="numeric"></label><span id="ring-total">/ 120</span><button id="ring-next" type="button" aria-label="Anillo siguiente">+</button></div>
+        <p id="ring-info" role="status"></p><button id="ring-isolate" class="secondary" type="button" aria-pressed="false">Ver solo este anillo</button>
+        <p id="ring-view-note" hidden>Vista ampliada automáticamente · 32 vértices. El zoom se adapta al anillo; usa el radio numérico para comparar tamaños. Esta vista muestra la geometría original sin las transformaciones de la escultura.</p>
+      </div>
+      <div class="range-picker" aria-label="Seleccionar un tramo para verlo en 3D">
+        <div class="range-heading"><strong>Tramo en 3D</strong><span id="range-info" role="status"></span></div>
+        <div class="range-time-controls"><label for="range-start">Inicio (s)<input id="range-start" type="number" min="0" step="0.001" value="1.200" inputmode="decimal"></label><label for="range-end">Fin (s)<input id="range-end" type="number" min="0" step="0.001" value="1.550" inputmode="decimal"></label><button id="range-apply" class="quiet">Aplicar tramo</button><button id="selection-isolate" class="secondary" aria-pressed="false">Ver solo este tramo</button></div>
+        <div class="range-listen"><label for="selection-audio">Audio del tramo<select id="selection-audio"><option value="edited">Editado</option><option value="original">Original</option></select></label><button id="play-selection-viewer" class="listen" aria-pressed="false">▶ Escuchar tramo</button><span>Reproduce desde Inicio hasta Fin. Vuelve a pulsar para detener.</span></div>
+        <p>Arrastra sobre la onda o escribe un intervalo. La selección también sirve para editar y escuchar ese tramo.</p><p id="range-error" class="range-error" role="alert" hidden></p><p id="range-view-note" class="range-view-note" hidden></p>
+      </div>
+      </details>
+      <div class="viewer-foot"><span>Arrastra para girar · Rueda para acercar</span><span><i id="viewer-legend" class="legend-dot"></i>Selección</span><span><i class="legend-dot probe-dot"></i>Anillo inspeccionado</span></div>
+    </section>
+
+
+</div>    <section class="panel timeline" aria-labelledby="timeline-title">
+      <div class="panel-head"><h2 id="timeline-title">Escucha y selecciona un tramo</h2></div>
+      <div class="timeline-body"><p class="timeline-mode">Onda y escultura <strong id="preview-mode">Editado</strong></p><canvas id="wave" tabindex="0" role="slider" aria-label="Inicio del tramo. Usa flechas para moverlo y Mayús con flechas para ajustar el final." aria-valuemin="0" aria-valuemax="3" aria-valuenow="1.2"></canvas><div id="ticks" class="ticks" aria-hidden="true"></div></div>
+      <div class="transport"><button id="loop" class="quiet" aria-pressed="false">Bucle desactivado</button><label for="playback-speed">Velocidad<select id="playback-speed"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select></label><span>Cambia velocidad y tono al reproducir.</span></div>
+    </section>
+    <section class="panel editor" aria-labelledby="editor-title"><div class="panel-head"><h2 id="editor-title">Cambia el volumen</h2><div class="history-controls"><button id="undo" class="quiet" disabled>Deshacer</button><button id="redo" class="quiet" disabled>Rehacer</button></div></div><div class="editor-body">
+      <div class="selection"><span>TRAMO SELECCIONADO</span><strong id="selection-time"></strong><button id="select-all" class="quiet">Seleccionar todo</button></div>
+      <div class="gain-controls"><label class="gain-label" for="gain">Volumen del tramo <output id="gain-value" for="gain">100 %</output></label><input id="gain" type="range" min="0" max="200" step="1" value="100"><div class="range-labels"><span>0 %</span><span>100 %</span><span>200 %</span></div><div class="quick-gains" role="group" aria-label="Ajustes rápidos de volumen"><button data-gain="0">Silenciar</button><button data-gain="0.5">50 %</button><button data-gain="1">100 %</button><button data-gain="1.5">150 %</button><button data-gain="2">200 %</button></div></div>
+      <p id="edit-hint">Arrastra sobre la línea de tiempo para seleccionar otro tramo.</p><div class="editor-actions"><button id="play-selection" class="listen">▶ Escuchar tramo</button><button id="selection-isolate-editor" class="secondary" aria-pressed="false">Ver solo este tramo</button><button id="normalize" class="secondary">Ajustar pico a 0,8</button><button id="reset" class="quiet reset">Restablecer tramo</button><button id="export-wav" class="primary export-wav">Descargar WAV</button></div>
+    </div></section>
+  <div id="lab-mission-host"></div></div><aside class="panel math-panel" aria-labelledby="math-title">
+      <div class="panel-head"><span class="section-kicker design-math-kicker">LOS NÚMEROS DE TU SONIDO</span><h2 id="math-title">Matemáticas del sonido</h2></div>
+      <div class="math-body">
+        <p id="math-interval" class="math-interval">Selecciona un tramo para calcular sus valores.</p>
+        <section>
+          <h3>Muestras del sonido</h3>
+          <details class="math-formulas"><summary>Ver fórmulas</summary>
+          <p class="formula">t = n / f<sub>s</sub> &nbsp; · &nbsp; Δt = N / f<sub>s</sub></p>
+          </details>
+          <p><output id="math-sampling">—</output></p>
+        </section>
+        <section>
+          <h3>Intensidad del sonido</h3><p>RMS indica la intensidad general. El pico señala el punto más fuerte del tramo.</p>
+          <details class="math-formulas"><summary>Ver fórmulas</summary>
+          <p class="formula">RMS = √(Σx<sub>i</sub>² / N)</p>
+          <p class="formula">Pico = max |x<sub>i</sub>|</p>
+          <p class="formula">dBFS = 20 log<sub>10</sub>(RMS)</p>
+          </details>
+          <table class="math-table">
+            <thead><tr><th scope="col">Medida</th><th scope="col">Original</th><th scope="col">Editado</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">RMS</th><td id="math-rms">—</td><td id="math-rms-edit">—</td></tr>
+              <tr><th scope="row">Pico</th><td id="math-peak">—</td><td id="math-peak-edit">—</td></tr>
+              <tr><th scope="row">dBFS</th><td id="math-db">—</td><td id="math-db-edit">—</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>Ganancia del tramo</h3>
+          <details class="math-formulas"><summary>Ver fórmulas</summary>
+          <p class="formula">g = volumen / 100</p>
+          <p class="formula">x′ = máx(−1, mín(1, g · x))</p>
+          </details>
+          <p>Ganancia aplicada <output id="math-gain">—</output></p>
+          <p id="math-clipping" class="clipping" role="status" hidden></p>
+        </section>
+        <section>
+          <h3>Geometría de la escultura</h3>
+          <details class="math-formulas"><summary>Ver fórmulas</summary>
+          <p class="formula">r = 0,045 + 1,85 · RMS<sub>ventana</sub></p>
+          </details>
+          <label id="inspect-label" class="ring-label" for="inspect-ring">Instante del anillo · todo el audio</label>
+          <input id="inspect-ring" type="range" min="0" max="0" step="1" value="0" disabled>
+          <p id="ring-instructions" class="ring-instructions">Elige cualquier anillo con el deslizador o por su número en el visor. Es independiente del tramo que editas.</p><p>RMS de la ventana <output id="math-ring-rms" for="inspect-ring">—</output></p>
+          <p><output id="math-radius" for="inspect-ring">—</output></p>
+          <p id="math-vertex">—</p>
+          <details class="math-formulas"><summary>Ver fórmulas</summary>
+          <p class="formula">θ<sub>j</sub> = 2πj / 32 &nbsp; · &nbsp; x = r cos θ<sub>j</sub> &nbsp; · &nbsp; y = r sen θ<sub>j</sub></p>
+          <p class="formula">z = 6 · (t / T − 0,5)</p>
+          </details>
+          <p>El visor calcula un radio cada 25 ms. T es la duración del audio.</p>
+          <details class="math-formulas"><summary>Ver fórmulas</summary>
+          <p class="formula">Triángulos = 64(R − 1) + 64</p>
+          </details>
+          <p>R es el número de anillos. Los 64 triángulos adicionales cierran los dos extremos.</p>
+          <p><output id="math-mesh">—</output></p>
+        </section>
+      </div>
+    </aside></div>
+
+  </section>
+  <section class="app-page" id="page-learn" data-page="aprende-grafico" aria-labelledby="learn-heading" hidden>    <section class="panel learn-panel" id="aprende-grafico" aria-labelledby="learn-heading">
+      <div class="panel-head"><div><p class="section-kicker">GUÍA PARA EXPLORADORES · SECUNDARIA</p><h2 id="learn-heading">Aprende a leer tu gráfico</h2></div><span class="learn-pill">8 partes, paso a paso</span></div>
+      <p class="learn-intro">Tu sonido se puede mirar de dos formas: como una <strong>onda</strong> y como una <strong>escultura 3D</strong>. Elige una parte y explórala en tres dimensiones: puedes girarla y acercarte.</p>
+      <div class="learn-workbench"><div class="learn-topics" role="group" aria-label="Partes del gráfico"><button type="button" data-learn-topic="wave" aria-pressed="true" aria-controls="learn-detail"><span>1</span>La onda</button><button type="button" data-learn-topic="time" aria-pressed="false" aria-controls="learn-detail"><span>2</span>El tiempo</button><button type="button" data-learn-topic="thickness" aria-pressed="false" aria-controls="learn-detail"><span>3</span>El grosor</button><button type="button" data-learn-topic="rings" aria-pressed="false" aria-controls="learn-detail"><span>4</span>Los anillos</button><button type="button" data-learn-topic="selection" aria-pressed="false" aria-controls="learn-detail"><span>5</span>El tramo de color</button><button type="button" data-learn-topic="probe" aria-pressed="false" aria-controls="learn-detail"><span>6</span>La marca amarilla</button><button type="button" data-learn-topic="mesh" aria-pressed="false" aria-controls="learn-detail"><span>7</span>La malla</button><button type="button" data-learn-topic="camera" aria-pressed="false" aria-controls="learn-detail"><span>8</span>La vista 3D</button></div>      <figure class="learn-figure learn-3d-figure">
+        <div class="learn-scene-heading"><span class="learn-pill">MODELO 3D INTERACTIVO</span><strong id="learn-scene-label">La onda en 3D</strong></div>
+        <div class="learn-live-stage"><canvas id="learn-canvas" tabindex="0" aria-label="Modelo 3D de la explicación. Arrastra o usa flechas para girar; usa más y menos para acercar o alejar."></canvas><p id="learn-render-error" hidden>No se pudo iniciar este visor 3D. Las explicaciones y los ejemplos numéricos siguen disponibles.</p></div>
+        <div class="learn-scene-controls" role="group" aria-label="Controles del modelo de aprendizaje"><button id="learn-zoom-out" aria-label="Alejar el modelo de aprendizaje">−</button><button id="learn-zoom-in" aria-label="Acercar el modelo de aprendizaje">+</button><button data-learn-view="front">Frente</button><button data-learn-view="side">Lateral</button><button data-learn-view="free">Recentrar</button><button id="learn-rotate" aria-pressed="false">Girar modelo</button></div>
+        <figcaption id="learn-scene-caption">Arrastra para girar el modelo. Cada tema muestra una vista 3D diferente basada en tu audio.</figcaption>
+      </figure>
+<article class="learn-detail" id="learn-detail" aria-labelledby="learn-title"><h3 id="learn-title" tabindex="-1">1. La onda</h3><p id="learn-body"></p><div class="learn-example"><span class="section-kicker">EN TU AUDIO ACTUAL</span><p id="learn-example"></p></div><p id="learn-formula" class="learn-formula"></p><p class="learn-try"><strong>Pruébalo:</strong> <span id="learn-try"></span></p><div class="learn-paging"><button id="learn-prev" class="quiet" disabled>Anterior</button><span id="learn-position">1 / 8</span><button id="learn-next" class="secondary">Siguiente</button></div></article></div>
+      <div class="learn-check"><h3>Comprueba tu idea</h3><p>Si el <strong>radio del modelo</strong> es mayor en una parte, ¿qué significa?</p><div class="learn-answers"><button data-learn-answer="rms">Tiene mayor amplitud RMS</button><button data-learn-answer="pitch">La voz es más aguda</button><button data-learn-answer="duration">El audio dura más</button></div><p id="learn-feedback" role="status"></p></div>
+    </section>
+</section>
+  <section class="app-page" id="page-course" data-page="curso-3d" aria-labelledby="course-title" hidden><div class="course-page-grid"><div id="course-viewer-host"></div>    <section class="panel course-panel" id="curso-3d" aria-labelledby="course-title">
+      <div class="panel-head"><div><p class="section-kicker">DEL SÍLABO AL EXPERIMENTO · SEMANAS 9–12</p><h2 id="course-title">Explora los gráficos 3D</h2></div><div class="course-head-actions"><button id="cg-study-open" class="secondary" aria-haspopup="dialog">Ampliar estudio</button><button id="cg-reset" class="quiet">Restablecer escena</button></div></div>
+      <p class="course-intro">Usa la misma escultura para descubrir cómo una computadora dibuja en tres dimensiones. Estos controles cambian su apariencia; el audio y sus valores RMS se conservan.</p>
+      <details class="course-topic" open><summary><span class="topic-number">01</span> Vistas y proyecciones <small>Semana 9</small></summary><div class="course-body">
+        <div class="course-controls"><label for="cg-projection">Proyección<select id="cg-projection" data-scene="projection"><option value="0">Perspectiva</option><option value="1">Ortográfica</option></select></label><div class="course-views" role="group" aria-label="Vistas de la escultura"><button data-view="front">Frente</button><button data-view="side">Lateral</button><button data-view="top">Superior</button><button data-view="free">Vista libre</button></div></div>
+        <p id="cg-projection-help">Perspectiva: las partes cercanas a la cámara se ven más grandes. Arrastra la escultura para comparar profundidad.</p><p class="course-try"><strong>Prueba:</strong> elige Lateral y compara ambas proyecciones; después gira la figura. Ortográfica conserva la escala aparente a distintas profundidades.</p>
+      </div></details>
+      <details class="course-topic"><summary><span class="topic-number">02</span> Transformaciones y matrices <small>Semana 10</small></summary><div class="course-body"><p>Mueve, rota y escala el objeto. La cámara conserva su posición; los ejes son los del modelo.</p><div class="course-ranges"><label class="course-range" for="cg-tx"><span>Trasladar X<output id="cg-tx-value">0 u</output></span><input id="cg-tx" data-scene="tx" data-unit=" u" type="range" min="-2" max="2" step="0.1" value="0"></label><label class="course-range" for="cg-ty"><span>Trasladar Y<output id="cg-ty-value">0 u</output></span><input id="cg-ty" data-scene="ty" data-unit=" u" type="range" min="-2" max="2" step="0.1" value="0"></label><label class="course-range" for="cg-tz"><span>Trasladar Z<output id="cg-tz-value">0 u</output></span><input id="cg-tz" data-scene="tz" data-unit=" u" type="range" min="-2" max="2" step="0.1" value="0"></label><label class="course-range" for="cg-rx"><span>Rotar X<output id="cg-rx-value">0°</output></span><input id="cg-rx" data-scene="rx" data-unit="°" type="range" min="-180" max="180" step="5" value="0"></label><label class="course-range" for="cg-ry"><span>Rotar Y<output id="cg-ry-value">0°</output></span><input id="cg-ry" data-scene="ry" data-unit="°" type="range" min="-180" max="180" step="5" value="0"></label><label class="course-range" for="cg-rz"><span>Rotar Z<output id="cg-rz-value">0°</output></span><input id="cg-rz" data-scene="rz" data-unit="°" type="range" min="-180" max="180" step="5" value="0"></label><label class="course-range" for="cg-scale"><span>Escala uniforme<output id="cg-scale-value">1×</output></span><input id="cg-scale" data-scene="scale" data-unit="×" type="range" min="0.5" max="2" step="0.05" value="1"></label></div>
+        <div class="matrix-card"><p class="formula">p′ = M · [x, y, z, 1]ᵀ</p><p class="formula">M = T · Rz · Ry · Rx · S</p><p>Se aplica primero la escala, luego las rotaciones X, Y, Z y al final la traslación.</p><div id="cg-matrix" class="matrix-grid" role="img" aria-label="Matriz de transformación identidad"></div><p id="cg-point" class="course-point"></p></div><p class="course-try"><strong>Prueba:</strong> coloca X en 1. La última columna de la matriz traslada cada vértice una unidad.</p>
+      </div></details>
+      <details class="course-topic"><summary><span class="topic-number">03</span> Luz y sombreado Phong <small>Semana 11</small></summary><div class="course-body"><label for="cg-shading">Modelo de iluminación<select id="cg-shading" data-scene="shading"><option value="0">Sin iluminación · color plano</option><option value="1">Lambert · ambiente y difusa</option><option value="2" selected>Phong · añade reflejo especular</option></select></label><div class="course-ranges"><label class="course-range" for="cg-azimuth"><span>Dirección horizontal<output id="cg-azimuth-value">-25°</output></span><input id="cg-azimuth" data-scene="azimuth" data-unit="°" type="range" min="-180" max="180" step="5" value="-25"></label><label class="course-range" for="cg-elevation"><span>Altura de la luz<output id="cg-elevation-value">55°</output></span><input id="cg-elevation" data-scene="elevation" data-unit="°" type="range" min="0" max="85" step="5" value="55"></label><label class="course-range" for="cg-ambient"><span>Ambiente kₐ<output id="cg-ambient-value">0.27</output></span><input id="cg-ambient" data-scene="ambient" data-unit="" type="range" min="0" max="1" step="0.01" value="0.27"></label><label class="course-range" for="cg-diffuse"><span>Difusa kᵈ<output id="cg-diffuse-value">0.79</output></span><input id="cg-diffuse" data-scene="diffuse" data-unit="" type="range" min="0" max="1" step="0.01" value="0.79"></label><label class="course-range" for="cg-specular"><span>Brillo kₛ<output id="cg-specular-value">0.3</output></span><input id="cg-specular" data-scene="specular" data-unit="" type="range" min="0" max="1" step="0.05" value="0.3"></label><label class="course-range" for="cg-shininess"><span>Exponente n<output id="cg-shininess-value">32</output></span><input id="cg-shininess" data-scene="shininess" data-unit="" type="range" min="4" max="96" step="4" value="32"></label></div><p class="formula">I = kₐ + kᵈ máx(N · L, 0) + kₛ máx(R · V, 0)ⁿ</p><p>N: normal de la superficie · L: dirección de la luz · R: luz reflejada · V: dirección hacia la cámara. En Phong, el término especular solo se aplica en la cara iluminada.</p><p id="cg-light-help"></p><p class="course-try"><strong>Prueba:</strong> cambia la dirección de la luz. Un exponente mayor concentra el reflejo en una zona más pequeña.</p></div></details>
+      <details class="course-topic"><summary><span class="topic-number">04</span> Texturas procedurales <small>Semana 12</small></summary><div class="course-body"><label for="cg-texture">Patrón de la superficie<select id="cg-texture" data-scene="texture"><option value="0">Liso</option><option value="1">Bandas de tiempo</option><option value="2">Cuadrícula</option></select></label><p>El patrón se calcula sobre la malla usando el tiempo y el ángulo del vértice. No necesita una imagen: las bandas alternan cada T/24 y la cuadrícula divide la circunferencia en 16 sectores.</p><p class="formula">banda = ⌊24 · t/T⌋ mod 2</p><p class="course-try"><strong>Prueba:</strong> combina Cuadrícula con Malla. El color cambia, pero los triángulos y el radio se mantienen.</p></div></details>
+      <p class="course-note" id="cg-view-note" role="status">Trabaja sobre la escultura completa. Puedes descargar una imagen de tu experimento.</p>
+    </section>
+</div></section>
+  <section class="app-page" id="page-challenges" data-page="retos" aria-labelledby="challenges-title" hidden>  <section id="retos" class="challenges" aria-labelledby="challenges-title"><div class="challenges-heading"><div><p class="eyebrow">APRENDE EXPERIMENTANDO</p><h2 id="challenges-title">Pequeños retos. Grandes descubrimientos.</h2><p>Prueba una idea y comprueba qué ocurre en el audio.</p></div><div class="progress-summary"><strong id="challenge-progress">0 / 3</strong><span>retos completados en este navegador</span><progress id="challenge-meter" max="3" value="0" aria-label="Retos completados"></progress></div></div>
+    <div class="challenge-list"><article class="challenge" data-challenge="0"><span class="challenge-number" aria-hidden="true">01</span><span class="challenge-kind">AMPLITUD</span><h3>La mitad del sonido</h3><p>Reduce al 50 % la segunda palmada. ¿Qué pasa con su grosor?</p><button class="mission-start" data-mission="0">Empezar reto</button><span class="mission-state" id="mission-state-0"></span></article><article class="challenge" data-challenge="1"><span class="challenge-number" aria-hidden="true">02</span><span class="challenge-kind">EDICIÓN</span><h3>Descubre el límite</h3><p>Sube la segunda palmada al 200 % y encuentra el aviso de recorte.</p><button class="mission-start" data-mission="1">Empezar reto</button><span class="mission-state" id="mission-state-1"></span></article><article class="challenge" data-challenge="2"><span class="challenge-number" aria-hidden="true">03</span><span class="challenge-kind">EXPLORACIÓN</span><h3>Interpreta la forma</h3><p>Comprueba si el grosor representa amplitud o frecuencia.</p><button class="mission-start" data-mission="2">Empezar reto</button><span class="mission-state" id="mission-state-2"></span></article></div>
+    <div id="retos-mission-host"><div id="mission-panel" class="mission-panel" hidden><div><h3 id="mission-title"></h3><p id="mission-task"></p></div><div id="mission-quiz" hidden><button data-answer="amplitude">La amplitud RMS</button><button data-answer="frequency">La frecuencia de la voz</button></div><button id="mission-check" class="primary">Comprobar resultado</button><p id="mission-feedback" role="status"></p><button id="mission-close" class="quiet">Cerrar reto</button></div></div>
+  </section>
+</section>
+  <footer><strong>Forma Sonora</strong><span>Computación Gráfica · Grupo 6</span><span>El grosor representa amplitud RMS, no frecuencia.</span></footer>
+</main>
+<dialog id="cg-study" class="study-dialog" aria-labelledby="cg-study-title"><div class="study-head"><h2 id="cg-study-title">Vista de estudio · experimenta en tiempo real</h2><button id="cg-study-close" class="secondary">Cerrar vista</button></div><div class="study-layout"><div id="cg-study-viewer"></div><div id="cg-study-controls"></div></div></dialog>
+<dialog id="guide" aria-labelledby="guide-title"><form method="dialog"><button class="dialog-close" aria-label="Cerrar guía">×</button></form><p class="eyebrow">TU PRIMERA EXPLORACIÓN</p><h2 id="guide-title">Dale forma al sonido.</h2><ol><li><strong>Elige o graba un sonido.</strong> Puedes empezar con las tres palmadas.</li><li><strong>Explora la figura.</strong> Arrastra para girar y mira la malla.</li><li><strong>Selecciona un tramo.</strong> Arrastra sobre la onda y cambia su volumen.</li><li><strong>Escucha la diferencia.</strong> Compara Original y Editado y revisa las matemáticas.</li></ol><p>Una figura más gruesa indica mayor amplitud RMS. Una voz más aguda no tiene por qué ser más gruesa.</p><p>Las sesiones se descargan a tu dispositivo. La aplicación no guarda tus grabaciones en una cuenta.</p><p class="shortcut-note">Atajos: Ctrl + Z para deshacer · Ctrl + Mayús + Z para rehacer. En el visor: flechas y + / −.</p></dialog>
+</body></html>
