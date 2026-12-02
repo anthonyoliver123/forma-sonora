@@ -3,17 +3,30 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 
 const files = new Map([
+  ["/matematicas/panel/indicadores.js", ["matematicas/panel/indicadores.js", "text/javascript"]],
+  ["/matematicas/geometria/anillos.js", ["matematicas/geometria/anillos.js", "text/javascript"]],
   ["/", ["index.html", "text/html"]],
+  ["/matematicas/sonido/muestras.js", ["matematicas/sonido/muestras.js", "text/javascript"]],
+  ["/audio/archivos/formatos.js", ["audio/archivos/formatos.js", "text/javascript"]],
+  ["/audio/captura/procesador.js", ["audio/captura/procesador.js", "text/javascript"]],
+  ["/audio/ejemplos/generadores.js", ["audio/ejemplos/generadores.js", "text/javascript"]],
+  ["/audio/sesiones/api-estudio.js", ["audio/sesiones/api-estudio.js", "text/javascript"]],
+  ["/audio/sesiones/formato.js", ["audio/sesiones/formato.js", "text/javascript"]],
+  ["/estilos/base/style.css", ["estilos/base/style.css", "text/css"]],
+  ["/estilos/tema/design.css", ["estilos/tema/design.css", "text/css"]],
+  ["/graficos/controles/course.js", ["graficos/controles/course.js", "text/javascript"]],
+  ["/graficos/geometria/malla.js", ["graficos/geometria/malla.js", "text/javascript"]],
+  ["/matematicas/geometria/vectores.js", ["matematicas/geometria/vectores.js", "text/javascript"]],
+  ["/graficos/render/sombreadores.js", ["graficos/render/sombreadores.js", "text/javascript"]],
+  ["/graficos/render/visor.js", ["graficos/render/visor.js", "text/javascript"]],
+  ["/matematicas/algebra/matrices.js", ["matematicas/algebra/matrices.js", "text/javascript"]],
   ["/index.html", ["index.html", "text/html"]],
-  ["/design.css", ["design.css", "text/css"]],
-  ["/style.css", ["style.css", "text/css"]],
-  ["/app.js", ["app.js", "text/javascript"]],
-  ["/studio-core.js", ["studio-core.js", "text/javascript"]],
-  ["/course-core.js", ["course-core.js", "text/javascript"]],
-  ["/course.js", ["course.js", "text/javascript"]],
-  ["/pages.js", ["pages.js", "text/javascript"]],
-  ["/learn.js", ["learn.js", "text/javascript"]],
-  ["/studio.js", ["studio.js", "text/javascript"]]
+  ["/laboratorio/control/app.js", ["laboratorio/control/app.js", "text/javascript"]],
+  ["/laboratorio/controles/estudio.js", ["laboratorio/controles/estudio.js", "text/javascript"]],
+  ["/laboratorio/inicio.js", ["laboratorio/inicio.js", "text/javascript"]],
+  ["/pantallas/aprende/learn.js", ["pantallas/aprende/learn.js", "text/javascript"]],
+  ["/pantallas/navegacion/pages.js", ["pantallas/navegacion/pages.js", "text/javascript"]],
+  ["/pantallas/retos/misiones.js", ["pantallas/retos/misiones.js", "text/javascript"]]
 ]);
 
 http.createServer(async (request, response) => {

@@ -18,17 +18,13 @@ Debajo del visor, escribe el número de un anillo o recórrelos con los botones 
 
 Los tres retos ofrecen retroalimentación sobre amplitud, recorte digital y lectura de la figura. Su progreso se conserva solo en el navegador y no constituye una evaluación académica.
 
-Los archivos `studio-core.js` y `studio.js` añaden generación de ejemplos, sesiones, herramientas y retos sobre el núcleo de `app.js`. No requiere instalar dependencias para usar la web. Para desarrollo local se mantiene `node servidor.cjs`.
+Para localizar los módulos de ejemplos, sesiones, edición y retos, consulta la sección «Organización del código» del README. Para desarrollo local ejecuta `node servidor.cjs`.
 
 Graba o carga un WAV mono y explóralo como una escultura 3D. El ejemplo inicial tiene tres palmadas y la segunda ya seleccionada. Baja su volumen al 50 % y compara **Original** y **Editado**.
 
 ## Archivos de la aplicación
 
-- `public/index.html` define la interfaz.
-- `public/style.css` contiene los estilos.
-- `public/app.js` contiene el visor WebGL, la línea de tiempo y el procesamiento de audio.
-
-El audio se procesa en el navegador.
+El [README](README.md) describe cada subcarpeta y cómo se conectan audio, geometría y renderizado. El audio se procesa en el navegador.
 
 ## Probar el micrófono en tu laptop
 
@@ -64,7 +60,7 @@ La composición usa vectores columna: M = T·Rz·Ry·Rx·S. La escala es uniform
 
 Los controles visuales no alteran las muestras de audio, las ganancias o los cálculos RMS. La vista aislada del anillo omite las transformaciones para permitir inspeccionar su geometría. Restablecer escena recupera los controles y cámara iniciales, no la edición de audio ni la paleta. Las sesiones .forma.json conservan audio/ganancias/selección, no estos ajustes visuales.
 
-Implementación: course-core.js contiene la matemática pura; course.js conecta los controles al visor WebGL. Referencia de temas: SILABO COMPUTACION GRAFICA - 2026 - II, páginas 3 y 5.
+Implementación: public/matematicas/algebra/matrices.js contiene el álgebra de transformaciones; course.js conecta los controles al visor WebGL. Referencia de temas: SILABO COMPUTACION GRAFICA - 2026 - II, páginas 3 y 5.
 El botón Ver junto al visor abre una vista de estudio: escultura a la izquierda y controles a la derecha en escritorio, o visor arriba y controles debajo en teléfono. Cerrar vista o Escape devuelve los paneles al laboratorio.
 
 ## Ver solo un tramo en 3D
@@ -95,7 +91,7 @@ Los retos de edición abren Laboratorio y llevan su panel de instrucciones y com
 
 design.css define el acabado visual sobre style.css: paleta azul oscuro/turquesa y tema claro, navegación con iconos, tarjetas y botones consistentes, visor principal ampliado, mejor jerarquía de las matemáticas y guía con modelo y explicación en columnas en pantallas amplias. En teléfono se reorganizan los bloques y se mantienen las cuatro opciones de navegación. Las transiciones respetan prefers-reduced-motion.
 
-Esta revisión conserva los siete módulos JavaScript y todos los identificadores de controles de la versión anterior. El cambio se limita a estilos, distribución de la guía e iconos decorativos. El servidor local incluye design.css.
+El servidor local incluye las hojas de estilos base y de tema.
 
 ## Importar WAV, MP3, M4A, OGG y WebM
 

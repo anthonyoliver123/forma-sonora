@@ -15,15 +15,32 @@ Abrir Laboratorio y escuchar las tres palmadas. Seleccionar la segunda en la ond
 
 ## Organización del código
 
-| Ruta | Función |
+El punto de entrada es [public/index.html](public/index.html). Este carga los estilos y [laboratorio/inicio.js](public/laboratorio/inicio.js), que inicia las pantallas después de preparar el laboratorio.
+
+| Carpeta dentro de public | Archivos y responsabilidad |
 |---|---|
-| `public/app.js` | Entrada y procesamiento del audio, ventanas de 25 ms, análisis RMS, construcción de la malla y dibujo con WebGL. |
-| `public/course-core.js`, `public/course.js` | Matrices 4 × 4, transformaciones del modelo y controles de proyección, iluminación y texturas. |
-| `public/studio-core.js`, `public/studio.js` | Síntesis de ejemplos, sesiones de edición, herramientas y retos. |
-| `public/learn.js`, `public/pages.js` | Guía visual y navegación entre pantallas. |
-| `public/index.html`, `public/style.css`, `public/design.css` | Interfaz, estructura y presentación del laboratorio. |
-| `servidor.cjs` | Servidor HTTP de desarrollo. |
-| `firebase.json`, `.firebaserc` | Configuración del alojamiento web. |
+| laboratorio/control | app.js mantiene la selección, la reproducción y el estado compartido entre las pantallas. |
+| laboratorio/controles | estudio.js conecta los botones del editor, la cámara y los controles de sesión. |
+| audio/captura | procesador.js recibe las muestras del micrófono en el hilo de audio. |
+| matematicas/sonido | muestras.js calcula las ventanas, RMS, máximos y mínimos y aplica la ganancia a las muestras. |
+| audio/archivos | formatos.js importa audio y escribe las descargas WAV. |
+| audio/ejemplos | generadores.js sintetiza las tres palmadas, tonos, silencio, crescendo y pulso. |
+| audio/sesiones | formato.js guarda y recupera la sesión. api-estudio.js expone la interfaz de ejemplos y sesiones que utiliza el estudio. |
+| graficos/geometria | malla.js convierte amplitudes y tiempos en anillos, triángulos y cortes. |
+| matematicas/geometria | anillos.js convierte RMS en radio, ubica cada anillo y cuenta triángulos. vectores.js calcula normales y productos vectoriales. |
+| matematicas/panel | indicadores.js presenta las medidas del tramo original y editado. |
+| graficos/render | visor.js gestiona WebGL, la cámara y el dibujo. sombreadores.js contiene los programas de vértices y fragmentos. |
+| matematicas/algebra | matrices.js calcula matrices, puntos transformados y dirección de luz. |
+| graficos/controles | course.js aplica los ajustes de escena elegidos en pantalla. |
+| pantallas/aprende | learn.js conecta los ocho temas con sus explicaciones y modelos. |
+| pantallas/retos | misiones.js presenta los retos, comprueba las respuestas y guarda el progreso. |
+| pantallas/navegacion | pages.js cambia de pantalla y sincroniza la navegación con la URL. |
+| estilos/base | style.css define la distribución y los estilos de los componentes. |
+| estilos/tema | design.css define el acabado visual y las variantes de la interfaz. |
+
+**Ejemplo para la sustentación.** Para explicar por qué la segunda palmada se hace más estrecha al reducir su volumen, sigue el recorrido desde `matematicas/sonido/muestras.js` (RMS) hasta `matematicas/geometria/anillos.js` (radio), `graficos/geometria/malla.js` (vértices) y `graficos/render/visor.js` (dibujo en pantalla).
+
+En la raíz, `servidor.cjs` inicia el servidor local. Firebase usa `firebase.json` y `.firebaserc` para publicar la carpeta `public`. Los manuales y formularios están en `docs`.
 
 La geometría asigna el tiempo al eje longitudinal y el RMS al radio de cada anillo. La aplicación calcula la malla y las transformaciones. WebGL ejecuta los shaders y rasteriza los triángulos. Para conocer los controles, formatos de audio y decisiones de implementación, consultar [LEEME.md](LEEME.md).
 
